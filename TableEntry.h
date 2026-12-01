@@ -1,0 +1,31 @@
+#ifndef TABLEENTRY_H
+#define TABLEENTRY_H
+
+#include <string>
+#include <ostream>
+
+template <typename V> 
+class TableEntry {
+
+    public:
+	    std::string key;
+	    V value;
+   
+        TableEntry():key(""){}
+	    TableEntry(std::string key):key(key){}
+	    TableEntry(std::string key , V value):key(key),value(value){}
+	    friend bool operator==(const TableEntry<V> &te1, const TableEntry<V> &te2){
+		    return (te1.key==te2.key)?true:false;
+	    }
+			  
+	    friend bool operator!=(const TableEntry<V> &te1, const TableEntry<V> &te2){
+	            return (te1.key==te2.key)?false:true;
+	    }
+	    friend std::ostream& operator<<(std::ostream &out, const TableEntry<V> &te){
+            out << "Key : "<<te.key<<'\n'<<"Value : "<<te.value<<'\n';
+            return out;
+            
+        }
+};
+
+#endif

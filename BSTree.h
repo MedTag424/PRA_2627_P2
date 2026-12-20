@@ -38,7 +38,7 @@ private:
             n->left=insert(n->left,e);
         }
         else if(e == n->elem){
-            throw std::invalid_argument("This element already exists");
+            throw std::runtime_error("Duplicated element!");
         }
         else{
             n->right=insert(n->right,e);
@@ -60,7 +60,7 @@ private:
     BSNode<T>* remove(BSNode<T>* n, T e){
 
         if(n == nullptr){
-            throw std::invalid_argument("Cannot acess nulpptr elements");
+            throw std::runtime_error("Element not found!");
         }
 
         if(e < n->elem){

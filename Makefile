@@ -9,5 +9,10 @@ bin/testHashTable: testHashTable.cpp HashTable.h Dict.h TableEntry.h
 	g++ -o bin/testHashTable testHashTable.cpp
 bin/testBSTree: testBSTree.cpp BSTree.h BSNode.h
 	mkdir -p bin
-	g++ -o bin/testBStree testBSTree.cpp
+	g++ -o bin/testBSTree testBSTree.cpp
+bin/testBSTreeDict: testBSTreeDict.cpp BSTree.h BSNode.h BSTreeDict.h
+	mkdir -p bin
+	g++ -o bin/testBSTreeDict testBSTreeDict.cpp
+
+ 
 

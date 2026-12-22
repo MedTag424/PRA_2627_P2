@@ -16,7 +16,7 @@ private:
     // Recursive search
     BSNode<T>* search(BSNode<T>* n, T e) const{
         if(n == nullptr)
-            throw std::runtime_error("Element not found");
+            throw std::runtime_error("Element not found!");
         if(n->elem == e){
             return n;
         }
